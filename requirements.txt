@@ -1,0 +1,6 @@
+eclipse-sumo>=1.26
+traci>=1.26
+sumolib>=1.26
+pysnmp-lextudio>=6.3
+pyasn1>=0.6,<0.7
+Pillow>=10.0

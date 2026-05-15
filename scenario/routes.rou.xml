@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="13.89" guiShape="passenger"/>
+
+    <route id="r_n_s" edges="e_n_in e_s_out"/>
+    <route id="r_s_n" edges="e_s_in e_n_out"/>
+    <route id="r_e_w" edges="e_e_in e_w_out"/>
+    <route id="r_w_e" edges="e_w_in e_e_out"/>
+    <route id="r_n_e" edges="e_n_in e_e_out"/>
+    <route id="r_e_s" edges="e_e_in e_s_out"/>
+    <route id="r_s_w" edges="e_s_in e_w_out"/>
+    <route id="r_w_n" edges="e_w_in e_n_out"/>
+
+    <flow id="f_ns" route="r_n_s" begin="0" end="3600" period="6" type="car"/>
+    <flow id="f_sn" route="r_s_n" begin="0" end="3600" period="6" type="car"/>
+    <flow id="f_ew" route="r_e_w" begin="0" end="3600" period="5" type="car"/>
+    <flow id="f_we" route="r_w_e" begin="0" end="3600" period="5" type="car"/>
+    <flow id="f_ne" route="r_n_e" begin="0" end="3600" period="14" type="car"/>
+    <flow id="f_es" route="r_e_s" begin="0" end="3600" period="14" type="car"/>
+    <flow id="f_sw" route="r_s_w" begin="0" end="3600" period="14" type="car"/>
+    <flow id="f_wn" route="r_w_n" begin="0" end="3600" period="14" type="car"/>
+</routes>

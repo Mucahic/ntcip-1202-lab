@@ -1,0 +1,22 @@
+# Runtime artifacts
+captures/
+*.pcap
+*.log
+
+# SUMO compiled network (regenerate with netconvert)
+scenario/network.net.xml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

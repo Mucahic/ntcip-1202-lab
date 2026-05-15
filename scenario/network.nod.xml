@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="center" x="0.0"   y="0.0"   type="traffic_light" tl="J1"/>
+    <node id="n_north" x="0.0"   y="200.0" type="priority"/>
+    <node id="n_south" x="0.0"   y="-200.0" type="priority"/>
+    <node id="n_east"  x="200.0" y="0.0"   type="priority"/>
+    <node id="n_west"  x="-200.0" y="0.0"   type="priority"/>
+</nodes>
