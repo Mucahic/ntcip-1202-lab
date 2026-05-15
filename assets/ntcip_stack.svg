@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid meet" font-family="Consolas, 'Courier New', monospace">
+  <defs>
+    <style>
+      .bg { fill: #0a0d0a; }
+      .panel { fill: #14171a; }
+      .deep { fill: #06080a; }
+      .line { stroke: #2a2e2a; stroke-width: 1; }
+      .line-hi { stroke: #3e423c; stroke-width: 1; }
+      .line-ax { stroke: #3e423c; stroke-width: 1; }
+      .amber { fill: #d4a047; }
+      .amber-dim { fill: #8a6a30; }
+      .amber-hi { fill: #e8b85c; }
+      .text { fill: #e8e5dc; }
+      .text2 { fill: #b8b1a0; }
+      .dim { fill: #7a7466; }
+      .red { fill: #be5046; }
+      .green { fill: #5ba85b; }
+      .stroke-amber { stroke: #d4a047; stroke-width: 2; fill: none; }
+      .h1 { font-size: 30px; font-weight: 700; fill: #e8e5dc; letter-spacing: 0.5px; }
+      .h2 { font-size: 16px; fill: #d4a047; letter-spacing: 1.2px; }
+      .label { font-size: 18px; font-weight: 700; letter-spacing: 0.8px; }
+      .sub { font-size: 15px; fill: #e8e5dc; }
+      .body { font-size: 14px; fill: #b8b1a0; }
+      .meta { font-size: 12px; fill: #7a7466; letter-spacing: 0.5px; }
+      .code { font-size: 13px; fill: #e8b85c; }
+      .arr-lbl { font-size: 11px; fill: #7a7466; letter-spacing: 1.2px; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d4a047"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="760"/>
+
+  <text class="h1" x="40" y="56">NTCIP 1202 ZINCIRI</text>
+  <text class="h2" x="40" y="92" letter-spacing="1.5">// SALDIRGANIN YOLU // UDP/161 // COMMUNITY-STRING AUTH // FIELD I/O</text>
+  <line class="line-hi" x1="40" y1="116" x2="1560" y2="116"/>
+
+  <!-- 4 box. width=300, gap=80 -->
+  <!-- Box geometry helpers: x = 40 + i*(300+80) -->
+
+  <!-- BOX 1: ATTACKER -->
+  <g>
+    <rect class="panel" x="40" y="200" width="300" height="320" stroke="#d4a047" stroke-width="2"/>
+    <rect class="amber" x="40" y="200" width="300" height="40"/>
+    <text class="label" x="190" y="227" text-anchor="middle" fill="#06080a">ATTACKER</text>
+    <text class="sub" x="56" y="266">Laptop // snmpset</text>
+    <text class="body" x="56" y="300">127.0.0.1:1161</text>
+    <text class="body" x="56" y="322">-c private</text>
+    <text class="body" x="56" y="344">UDP probe</text>
+    <rect class="deep" x="52" y="376" width="276" height="132" stroke="#2a2e2a"/>
+    <text class="code" x="62" y="400">snmpset -v2c \</text>
+    <text class="code" x="62" y="420">  -c private \</text>
+    <text class="code" x="62" y="440">  ctrl-ip:1161 \</text>
+    <text class="code" x="62" y="460">  1.3.6.1.4.1.1206 \</text>
+    <text class="code" x="62" y="480">  .4.2.1.1.3.0 \</text>
+    <text class="code" x="62" y="500">  i 1</text>
+  </g>
+
+  <!-- BOX 2: NTCIP MESSAGE -->
+  <g>
+    <rect class="panel" x="420" y="200" width="300" height="320" stroke="#3e423c"/>
+    <rect x="420" y="200" width="300" height="40" fill="#3e423c"/>
+    <text class="label" x="570" y="227" text-anchor="middle" fill="#e8e5dc">NTCIP MESSAGE</text>
+    <text class="sub" x="436" y="266">SNMP v2c // UDP/161</text>
+    <text class="body" x="436" y="300">ASN.1 BER encoded</text>
+    <text class="body" x="436" y="322">SET-REQUEST PDU</text>
+    <text class="body" x="436" y="344">forceAllRed = 1</text>
+    <rect class="deep" x="432" y="376" width="276" height="132" stroke="#2a2e2a"/>
+    <text class="code" x="442" y="400" fill="#be5046">no auth</text>
+    <text class="code" x="442" y="420" fill="#be5046">no integrity</text>
+    <text class="code" x="442" y="440" fill="#be5046">no encryption</text>
+    <text class="code" x="442" y="465">clear-text PDU</text>
+    <text class="code" x="442" y="485">community in</text>
+    <text class="code" x="442" y="500">every packet</text>
+  </g>
+
+  <!-- BOX 3: CONTROLLER -->
+  <g>
+    <rect class="panel" x="800" y="200" width="300" height="320" stroke="#d4a047" stroke-width="2"/>
+    <rect class="amber-dim" x="800" y="200" width="300" height="40"/>
+    <text class="label" x="950" y="227" text-anchor="middle" fill="#e8e5dc">CONTROLLER</text>
+    <text class="sub" x="816" y="266">Linux + signal app</text>
+    <text class="body" x="816" y="300">SNMP daemon (UDP/161)</text>
+    <text class="body" x="816" y="322">phase scheduler</text>
+    <text class="body" x="816" y="344">conflict monitor (HW)</text>
+    <rect class="deep" x="812" y="376" width="276" height="132" stroke="#2a2e2a"/>
+    <text class="code" x="822" y="400">MibScalar write</text>
+    <text class="code" x="822" y="420">  -&gt; internal state</text>
+    <text class="code" x="822" y="440">  -&gt; phase override</text>
+    <text class="code" x="822" y="465">SET-RESPONSE</text>
+    <text class="code" x="822" y="485" fill="#5ba85b">  errorStatus = 0</text>
+    <text class="code" x="822" y="500" fill="#5ba85b">  noError</text>
+  </g>
+
+  <!-- BOX 4: FIELD I/O -->
+  <g>
+    <rect class="panel" x="1180" y="200" width="300" height="320" stroke="#3e423c"/>
+    <rect x="1180" y="200" width="300" height="40" fill="#3e423c"/>
+    <text class="label" x="1330" y="227" text-anchor="middle" fill="#e8e5dc">FIELD I/O</text>
+    <text class="sub" x="1196" y="266">Signal heads + sensors</text>
+    <text class="body" x="1196" y="300">BIU -&gt; röle -&gt; 120V</text>
+    <text class="body" x="1196" y="322">N/E/S/W lambalar</text>
+    <text class="body" x="1196" y="344">induction loop in</text>
+    <rect class="deep" x="1192" y="376" width="276" height="132" stroke="#2a2e2a"/>
+    <text class="code" x="1202" y="400">all four reds</text>
+    <text class="code" x="1202" y="420">on simultaneously</text>
+    <text class="code" x="1202" y="445" fill="#be5046">-&gt; gridlock</text>
+    <text class="code" x="1202" y="465" fill="#be5046">-&gt; queue spillback</text>
+    <text class="code" x="1202" y="490">insanlar duruyor</text>
+    <text class="code" x="1202" y="510">tespit: TMC HMI</text>
+  </g>
+
+  <!-- ARROWS (between box edges) -->
+  <!-- 1->2 -->
+  <line class="line-ax" x1="340" y1="360" x2="412" y2="360" stroke="#d4a047" stroke-width="3" marker-end="url(#arr)"/>
+  <text class="arr-lbl" x="376" y="346" text-anchor="middle">UDP/161</text>
+
+  <!-- 2->3 -->
+  <line class="line-ax" x1="720" y1="360" x2="792" y2="360" stroke="#d4a047" stroke-width="3" marker-end="url(#arr)"/>
+  <text class="arr-lbl" x="756" y="346" text-anchor="middle">ASN.1</text>
+
+  <!-- 3->4 -->
+  <line class="line-ax" x1="1100" y1="360" x2="1172" y2="360" stroke="#d4a047" stroke-width="3" marker-end="url(#arr)"/>
+  <text class="arr-lbl" x="1136" y="346" text-anchor="middle">BIU BUS</text>
+
+  <!-- Bottom annotation -->
+  <line class="line-hi" x1="40" y1="580" x2="1560" y2="580"/>
+  <text class="body" x="40" y="618">// auth katmani sadece community-string. Sahada degisik vendor cikan, default 'public/private' degerleri yillarca</text>
+  <text class="body" x="40" y="640">degistirilmeden duruyor (Cesar Cerrudo, DEF CON 2014). HMAC, sequence number, replay protection -&gt; hicbiri yok.</text>
+  <text class="amber" x="40" y="678" font-size="14">// MitM + ASN.1 imzasi yok -&gt; arada paket icine her tur SET-REQUEST yazilabilir. v3'e gecmek tek anlamli savunma.</text>
+
+  <text class="meta" x="1560" y="730" text-anchor="end">// MUCAHIC // NTCIP-1202 CHAIN // 2026</text>
+</svg>

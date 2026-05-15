@@ -7,7 +7,7 @@ attack is visible end-to-end without ever touching a physical device.
 
 Companion write-up (Turkish): **[mucahic.com/dossier-08.html](https://mucahic.com/dossier-08.html)**
 
-![Lab attacks overview](https://mucahic.com/images/dossier-08/cover.jpg)
+![Lab cover](assets/cover.jpg)
 
 ## What this is
 
@@ -37,6 +37,8 @@ small slice:
 This lab fills the gap between them: an emulated controller that **speaks NTCIP 1202 on the wire** and a visual SUMO target that lets you see what happens after the SET request lands. The whole thing is one `pip install` and one `python` command away from a working offensive playground.
 
 ## Architecture
+
+![NTCIP attack chain](assets/ntcip_stack.svg)
 
 ```
    ┌──────────────┐    UDP/1161 (SNMP v2c)    ┌────────────────────────────────┐
